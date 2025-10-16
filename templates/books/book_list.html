@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2 class="h4 mb-0">Books</h2>
+  <a class="btn btn-primary" href="{% url 'books:add' %}">Add Book</a>
+</div>
+
+<div class="mb-3">
+  <span class="me-2">Filter:</span>
+  <a class="btn btn-sm btn-outline-secondary me-1" href="{% url 'books:list' %}">All</a>
+  <a class="btn btn-sm btn-outline-success me-1" href="{% url 'books:list' %}?status=AVAILABLE">Available</a>
+  <a class="btn btn-sm btn-outline-warning" href="{% url 'books:list' %}?status=BORROWED">Borrowed</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">Status</th>
+        <th scope="col">Borrower</th>
+        <th scope="col">Borrowed At</th>
+        <th scope="col" style="width: 140px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for b in books %}
+      <tr>
+        <th scope="row">{{ b.id }}</th>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.get_status_display }}</td>
+        <td>{{ b.borrower_name|default:"—" }}</td>
+        <td>{{ b.borrowed_at|date:"Y-m-d H:i" }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary me-1" href="{% url 'books:edit' b.id %}">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'books:delete' b.id %}">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No books yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
